@@ -1,0 +1,99 @@
+
+
+header{
+    position: sticky;
+    top: 0;
+}
+
+header h1{
+    text-align: center;
+}
+
+header p {
+    text-align: center;
+}
+
+nav{
+    display: flex;
+    justify-content: space-around;
+}
+
+.blog {
+    display: flex;
+    flex-direction: row;
+}
+
+article{
+    color: yellowgreen;
+    background-color: rgb(13, 54, 13);
+    padding: 1rem;
+    display: flex;
+    border: 1px solid yellow;
+}
+
+article:hover{
+    box-shadow: 5px 5px 5px rgb(0, 255, 85);
+    transform: translateY(-5px);
+}
+
+article h2 {
+    color: yellow;
+}
+
+.article-animation{
+    animation: slidein 2s;
+}
+
+@keyframes slidein {
+    0%{
+        transform: translateX(300px);
+    }
+    100%{
+        transform: translateX(0px);
+    }
+}
+
+@keyframes identifier {
+    
+}
+
+.sidebar{
+    background-color: rgb(21, 39, 21);
+    color: rgb(214, 192, 192);
+}
+
+.sidebar a{
+    color: aqua;
+    text-decoration: none;
+}
+
+.comment-section{
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem;
+    border-radius: 1rem;
+    border: 0.2px dotted yellow;
+}
+
+.comment-header{
+    display: flex;
+    flex-direction: column;
+}
+
+.commentDisplay{
+    margin-bottom: 1rem;
+}
+
+.reply-section{
+    background-color: rgb(116, 122, 122);
+    margin-left: 20px;
+    padding: 1rem;
+    border-radius: 1rem;
+    border: 0.2px solid yellow;
+}
+
+@media (width <= 768px){
+    .blog{
+        display: block;
+    }
+}
