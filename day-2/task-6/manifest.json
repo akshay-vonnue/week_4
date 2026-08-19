@@ -1,0 +1,15 @@
+{
+    "short_name":"MANI",
+    "name":"MANIFEST TEST APP",
+    "icons":[
+        {
+            "src":"./icon-512x512.png",
+            "sizes":"512x512",
+            "type":"image/png"
+        }
+    ],
+    "start_url": ".",
+    "display":"standalone",
+    "theme_color":"black",
+    "background_color":"white"
+}
