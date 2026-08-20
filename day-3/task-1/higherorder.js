@@ -30,7 +30,7 @@ export let compose = (...fns) => {
 
 // //############ curry ############
 
-function sum(a,b,c){
+export function sum(a,b,c){
     return a + b + c
 }
 

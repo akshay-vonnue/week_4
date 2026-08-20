@@ -1,12 +1,8 @@
 import {test,expect, describe, it, expectTypeOf} from 'vitest'
-import { compose, curry, partial, pipe } from './higherorder.js'
+import { compose, curry, partial, pipe,sum } from './higherorder.js'
 
 let double = (x) => x * 2
 let addOne = (x) => x + 1
-
-function sum(a,b,c){
-    return a + b + c
-}
 
 function sumOfPartial(a,b,c){
     return a+b+c
@@ -54,6 +50,7 @@ describe("curry",()=>{
 
 describe("partial",()=>{
     let add2PartialFn = partial(sumOfPartial,2.0)
+    let add1PartialFn = partial(sumOfPartial)
 
     it('partial:success',()=>{
         expect(add2PartialFn(3.0,6.0)).toBeCloseTo(11,5)
@@ -64,4 +61,8 @@ describe("partial",()=>{
     it("partial:error",()=>{
         expect(add2PartialFn()).not.toBe(2)
     })
+    it("partial:length equals 0",()=>{
+        expect(add1PartialFn()).toBe(0)
+    })
+
 })
