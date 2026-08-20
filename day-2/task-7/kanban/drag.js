@@ -1,4 +1,7 @@
 import {
+    DB_NAME,
+    STORE_NAME,
+    openDB,
     addRecord,
     getAllRecords,
     deleteRecord,
@@ -283,3 +286,45 @@ document.querySelector(".done-delete").addEventListener("click", async (e) => {
         doneRenderer
     );
 });
+
+async function mockSync(record){
+    return new Promise((resolve) =>{
+        setTimeout(() => {
+            console.log('mock API running..')
+            resolve({sucess:true})
+        }, 1000);
+    })
+}
+
+
+async function sync(){
+    console.log('Device is online,syncing...')
+    const allRecords = await getAllRecords()
+
+    const db = await openDB()
+    const transaction = db.transaction(STORE_NAME,"readwrite")
+    const store = transaction.objectStore(STORE_NAME)
+
+    for(const record of allRecords){
+        if(record.syncStatus === 'pending'){
+            try{
+                await mockSync();
+                record.syncStatus = 'synced'
+                store.put(record)
+            }catch(e){
+                console.error('Failed to sync')
+            }
+        }else if(record.syncStatus === 'deleted'){
+            try{
+                await mockSync()
+                store.delete(record)
+            }catch(e){
+                console.log('failed to delete sync')
+            }
+        }
+    }
+}
+
+window.addEventListener('online',sync)
+
+if(navigator.online) sync()

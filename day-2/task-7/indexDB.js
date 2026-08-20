@@ -1,7 +1,7 @@
-const DB_NAME = "todoApp";
-const STORE_NAME = "tasks";
+export const DB_NAME = "todoApp";
+export const STORE_NAME = "tasks";
 
-const openDB = () => {
+export const openDB = () => {
     return new Promise((resolve, reject) => {
         const request = indexedDB.open(DB_NAME, 3);
 
