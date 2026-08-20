@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+        body{
+            display: flex;
+            flex-direction: column;
+            background-color: aliceblue;
+        }
+      .box {
+        width: 80px;
+        height: 80px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .box-layout {
+        position: absolute;
+        top: 100px;
+        left: 0;
+        background: #ff4757;
+        transition: left 0.5s ease;
+      }
+      .box-layout:hover {
+        left: 200px;
+      }
+      .box-compositor {
+        background: #2ed573;
+        transform: translateX(0);
+        transition: transform 0.5s ease;
+      }
+      .box-compositor:hover {
+        transform: translateX(200px);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="box box-layout">layout</div>
+    <div class="box box-compositor">compositor</div>
+  </body>
+</html>

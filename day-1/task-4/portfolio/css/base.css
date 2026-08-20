@@ -1,0 +1,83 @@
+:root{
+    --background-color:#2b524a;
+    --text-color:black;
+    --primary-color:#063B00;
+    --secondary-color:#266210;
+    --color-accent:#aeda47;
+    --color-error:red;
+    --color-success:#4ffe63;
+    --brand-color:hsl(88deg 100% 50%);
+}
+
+h1{
+    font-size:clamp(2.4rem,5vw + 1rem,5.6rem);
+}
+h2{
+    font-size: clamp(2.2rem,4vw + 1rem,5.2rem);
+}
+h3{
+    font-size: clamp(2rem,3vw + 1rem,4.8rem);
+}
+h4{
+    font-size: clamp(1.8rem,2vw + 1rem,4.5rem);
+}
+h5{
+    font-size: clamp(1.5rem,1.5vw + 1rem,4rem);
+}
+h6{
+    font-size: clamp(1rem,4vw + 1rem,3.8rem);
+}
+
+a{
+    text-decoration: none;
+    color: antiquewhite;
+}
+
+a:hover{
+    color: #B2D959;
+}
+
+a:focus-visible{
+    color: rgb(0 255 242);
+}
+
+.hero{
+    transform: translateY(0px);
+}
+
+.hero,.contact-heading,.service-heading,.team-heading,.about-heading{
+    transform: translateY(-80px);
+    opacity: 1;
+    transition: 1200ms;
+}
+
+.home-grid-item{
+    transform: translateY(-200px);
+    opacity: 0;
+    transition: 1200ms;
+}
+
+.visible{
+    transform: translateX(0px);
+    opacity: 1;
+}
+
+.shimmer{
+	background: linear-gradient(
+		to right,
+		#e6e6e6 5%,
+		#cccccc 25%,
+		#e6e6e6 35%
+	);
+	background-size: 1000px 100%;
+	animation: shimmer 1.5s infinite linear;
+}
+
+@keyframes shimmer {
+    0%{
+        background-position: -1000px 0;
+    }
+    100%{
+        background-position: 1000px 0;
+    }
+}
