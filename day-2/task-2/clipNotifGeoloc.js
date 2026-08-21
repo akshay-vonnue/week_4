@@ -114,4 +114,4 @@ document.querySelector(".share-details-btn").addEventListener("click",async(e)=>
     })
    }
    
-})
+})      
