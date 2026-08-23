@@ -114,7 +114,10 @@ describe("hamburger-menu", () => {
     beforeEach(() => {
         dom = new JSDOM(`
             <button>menu</button>
-            <div class="drawer"></div>
+            <div class="drawer">
+                <a href="#" class="link1">Link 1</a>
+                <a href="#" class="link2">Link 2</a>
+            </div>
         `)
 
         document = dom.window.document;
@@ -130,6 +133,37 @@ describe("hamburger-menu", () => {
             }
         })
 
+        document.addEventListener('keydown', (e) => {
+            if (e.key !== 'Tab' || !drawer.classList.contains('open')) return;
+
+            const focusables = drawer.querySelectorAll('a');
+            const first = focusables[0];
+            const last = focusables[focusables.length - 1];
+
+            if (e.shiftKey && document.activeElement === first) {
+              last.focus();
+              e.preventDefault();
+            } else if (!e.shiftKey && document.activeElement === last) {
+              first.focus();
+              e.preventDefault();
+            }
+        });
+
     })
+
+    it("should open drawer and trap focus", () => {
+        hamButton.click();
+
+        expect(drawer.classList.contains('open')).toBe(true);
+
+        const link1 = drawer.querySelector('.link1');
+        const link2 = drawer.querySelector('.link2');
+        link2.focus();
+
+        const tabEvent = new dom.window.KeyboardEvent('keydown', { key: 'Tab' });
+        document.dispatchEvent(tabEvent);
+
+        expect(document.activeElement).toBe(link1);
+    });
 
 })
