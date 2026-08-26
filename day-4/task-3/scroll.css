@@ -1,0 +1,21 @@
+.scroll-handler {
+    height: 500px;
+    overflow-y: auto;
+    position: relative;
+}
+
+/* .spacer-div {
+    width: 1px;
+} */
+
+#container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+}
+
+.item {
+    height: 50px;
+    box-sizing: border-box;
+}
