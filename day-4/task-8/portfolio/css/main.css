@@ -1,0 +1,17 @@
+@import url('https://fonts.googleapis.com/css2?family=Asap+Sharp:ital,wght@0,100..900;1,100..900&family=Griffy&family=Jersey+10+Charted&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Nothing+You+Could+Do&family=Noto+Serif:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Saira:ital,wght@0,100..900;1,100..900&family=Zeyada&display=swap');
+
+@import url("./base.css");
+@import url("./components.css");
+@import url("./layout.css");
+@import url("./pages.css");
+
+* , *::before , *::after{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body{
+    background-color: var(--background-color);
+    font-family: "Roboto", sans-serif;
+}
