@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ClipBoard Notification Geolocation</title>
+    <script defer src="./clipNotifGeoloc.js"></script>
+    <style>
+      form {
+        border: 2px dotted black;
+        padding: 1rem;
+      }
+      button {
+        padding: 2px;
+      }
+      .button-success {
+        background-color: green;
+        color: white;
+      }
+      .button-error{
+        background-color: red;
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="notification-button-wrapper">
+      <button class="enable-notification-btn">Enable notifications</button>
+    </div>
+    <form>
+      <div class="name-wrapper">
+        <label for="name">name</label>
+        <input type="text" class="name" id="name" />
+      </div>
+      <div class="message-wrapper">
+        <label for="email">email</label>
+        <input type="email" class="email" id="email" />
+      </div>
+      <label for="location-wrapper"></label>
+      <div class="location-wrapper" id="location-wrapper">
+        <div>
+          <label for="latitude">latitude</label>
+          <input type="text" id="latitude" />
+        </div>
+        <div>
+          <label for="longitude">longitude</label>
+          <input type="text" id="longitude" />
+        </div>
+        <button class="detect-loc-btn">detect location</button>
+      </div>
+      <div class="submit-btn-wrapper">
+        <button class="submit-btn">Submit</button>
+      </div>
+    </form>
+
+    <div class="share-details">
+        <button class="share-details-btn">Share</button>
+    </div>
+
+    <div class="para-wrapper">
+      <p>
+        Lorem, ipsum dolor sit amet consectetur adipisicing elit. Assumenda,
+        ducimus culpa soluta quidem inventore facilis totam commodi error.
+        Molestias eius exercitationem, error ab esse qui vel similique
+        repellendus architecto rem.
+      </p>
+    </div>
+  </body>
+</html>

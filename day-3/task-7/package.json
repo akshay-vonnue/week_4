@@ -1,0 +1,12 @@
+{
+  "scripts": {
+    "test": "vitest run --coverage",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "^4.1.11",
+    "eslint-plugin-vitest": "^0.5.4",
+    "husky": "^9.1.7",
+    "vitest": "^4.1.11"
+  }
+}
